@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Test Drive</title>
+  <link rel="stylesheet" href="testdrivestyle.css"/>
+</head>
+<body>
+
+  
+
+
+  <div class="container">
+    <h2>Test Drive</h2>
+    <div id="error"></div>
+    <form id="testForm">
+      <div class="left">
+        <input type="text" id="name" name="name" placeholder="Full Name" required/>
+        <input type="email" id="email" name="email" placeholder="Email" required/>
+        <input type="tel" id="telephone" name="Phone" placeholder="Phone Number" required/>
+        <input type="text" id="national-id" name="nationalId" placeholder="National id" required/>
+      </div>
+
+      <div class="right">
+        <label for="date"><span>Date Of Test Driving:</span></label>
+        <input type="date" id="date" name="testdate" />
+
+        <label for="options" id="Cars label"><span>Select A Vehicle To Test Drive</span></label>
+        <select name="car" id="options" required>
+             <option value="">Please select a car</option>
+            <optgroup label="ASTON MARTIN">
+              <option value="car 1">ASTON MARTIN DB12</option>
+              <option value="car 3">ASTON MARTIN VALHALLA</option>
+              <option value="car 4">ASTON MARTIN VANTAGE</option>
+              <option value="car 2">ASTON MARTIN VICTOR</option>
+            </optgroup>
+          <optgroup label="AUDI">
+            <option value="car 1">AUDI A5</option>
+            <option value="car 3">AUDI E TRON</option>
+            <option value="car 4">AUDI Q8</option>
+            <option value="car 2">AUDI RS7</option>
+            <option value="car 4">AUDI R8</option>
+          </optgroup>
+          <optgroup label="BMW">
+              <option value="car 2">BMW M4</option>
+            <option value="car 1">BMW Z4</option>
+            <option value="car 3">BMW X6</option>
+            <option value="car 4">BMW 6-Series Gran Coupe</option>
+            <option value="car 4">BMW 8-Series Coupe</option>
+        </optgroup>
+          <optgroup label="MUSCLE CARS">
+              <option value="car 3">CHEVROLET CAMARO</option>
+            <option value="car 1">DODGE CHALLENGER</option>
+            <option value="car 2">DODGE CHARGER</option>
+            <option value="car 4">FORD MUSTANG</option>
+           </optgroup>
+        </select>
+
+        <label for="date"><span>Select Payment Method</span></label>
+        <select id="payment" required>
+           <option disabled selected>Choose A Payment Way</option>
+           <option value = "visa">Visa</option>
+           <option value = "cash">Cash</option>
+         </select>
+
+        <!-- Card Details -->
+        <div id="cardDetails" class="hidden">
+           <h3>Enter Your Card Details</h3> 
+           <label>Card Number:</label>
+           <input type="text" placeholder="XXXX-XXXX-XXXX-XXXX" class="card">
+
+           <label>Expiry Date:</label>
+           <input type="month" class="card">
+
+           <label>CVV:</label>
+           <input type="text" placeholder="123"class="card">
+        </div>
+
+      </div>
+
+      <br/>
+      <button type="submit" name="Request">Request Test Drive</button>
+      <div id="confirmationMsg">Your test drive request has been submitted successfully! We will contact you soon.</div>
+    </section>
+    </form>
+  </div>
+
+ <script>
+  // Card Details
+  const paymentSelect = document.getElementById('payment');
+  const cardDetails = document.getElementById('cardDetails');
+
+  paymentSelect.addEventListener('change', function () {
+    if (this.value === "visa") {
+      cardDetails.classList.remove('hidden'); // show
+    } else {
+      cardDetails.classList.add('hidden'); // hide
+    }
+  });
+
+  // Message
+  let form = document.getElementById("testForm");
+  let msg = document.getElementById("confirmationMsg");
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    msg.style.display = 'block';
+    setTimeout(() => {
+      msg.style.display ='none';
+      form.reset();
+      cardDetails.classList.add('hidden'); // hide card box after reset
+    }, 5000);
+  });
+</script>
+
+</body>
+</html>
